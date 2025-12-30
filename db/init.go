@@ -30,7 +30,8 @@ func Init() {
 		pages INTEGER NOT NULL,
 		db TEXT,
 		phone TEXT NOT NULL,
-		domain TEXT NOT NULL
+		domain TEXT NOT NULL,
+		created_at TEXT DEFAULT CURRENT_TIMESTAMP
 	);
 	`)
 	if err != nil {
@@ -41,7 +42,9 @@ func Init() {
 	id INTEGER PRIMARY KEY AUTOINCREMENT,
 	name TEXT NOT NULL,
 	structure TEXT NOT NULL,
-	client INTEGER NOT NULL
+	client INTEGER NOT NULL,
+	public BOOLEAN NOT NULL,
+	created_at TEXT DEFAULT CURRENT_TIMESTAMP
 	);
 	`)
 	if err != nil {

@@ -36,3 +36,22 @@ func Insert(tab string, data map[string]any, uid string) error {
 	}
 	return nil
 }
+
+func ReadOne(tab string, needs string, key string, val any, uid string) (map[string]any, error) {
+	q := fmt.Sprintf("select %s from %s where %s=? limit 1", needs, tab, key)
+	row, err := global.Conn[uid].Query(q, val)
+	if err != nil {
+		return map[string]any{}, err
+	}
+	defer row.Close()
+	keys := strings.Split(needs, ",")
+	vals := make([]any, len(keys))
+	data := map[string]any{}
+	for row.Next() {
+		row.Scan(vals...)
+	}
+	for i := range keys {
+		data[keys[i]] = vals[i]
+	}
+	return data, nil
+}
